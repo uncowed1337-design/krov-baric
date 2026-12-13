@@ -1,0 +1,264 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>KROV — a roof over Barič, Serbia</title>
+<meta name="description" content="Crypto donations for the families who lost their homes in the Barič explosion. Five networks, five wallets, no middleman.">
+<link rel="alternate" hreflang="sr" href="https://krov-baric.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://krov-baric.vercel.app/en">
+<link rel="alternate" hreflang="x-default" href="https://krov-baric.vercel.app/">
+<meta property="og:title" content="KROV — a roof over Barič, Serbia">
+<meta property="og:description" content="Crypto donations for the families who lost their homes in the Barič explosion. Five networks, five wallets, no middleman.">
+<meta property="og:url" content="https://krov-baric.vercel.app/en">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://krov-baric.vercel.app/og.png">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://krov-baric.vercel.app/en">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14120f">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/instrument-serif-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/api/total" as="fetch" crossorigin>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0"><symbol id="qr-sol" viewBox="0 0 41 41"><rect width="41" height="41" fill="#fff"/><path fill="#14120f" d="M4 4h7v1h-7zM13 4h1v1h-1zM15 4h1v1h-1zM18 4h2v1h-2zM22 4h2v1h-2zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h4v1h-4zM17 5h2v1h-2zM21 5h1v1h-1zM25 5h2v1h-2zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM15 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM21 6h4v1h-4zM27 6h2v1h-2zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h2v1h-2zM16 7h1v1h-1zM27 7h2v1h-2zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h3v1h-3zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM20 9h2v1h-2zM24 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h1v1h-1zM14 11h2v1h-2zM22 11h1v1h-1zM26 11h2v1h-2zM4 12h1v1h-1zM10 12h1v1h-1zM12 12h4v1h-4zM17 12h5v1h-5zM28 12h3v1h-3zM33 12h3v1h-3zM4 13h1v1h-1zM6 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM30 13h3v1h-3zM34 13h1v1h-1zM4 14h1v1h-1zM7 14h5v1h-5zM15 14h2v1h-2zM19 14h1v1h-1zM22 14h1v1h-1zM24 14h2v1h-2zM29 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM6 15h1v1h-1zM8 15h2v1h-2zM12 15h2v1h-2zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM32 15h5v1h-5zM6 16h1v1h-1zM8 16h6v1h-6zM15 16h1v1h-1zM17 16h11v1h-11zM30 16h1v1h-1zM34 16h1v1h-1zM36 16h1v1h-1zM4 17h1v1h-1zM6 17h3v1h-3zM11 17h4v1h-4zM18 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM26 17h3v1h-3zM33 17h4v1h-4zM4 18h1v1h-1zM9 18h2v1h-2zM12 18h1v1h-1zM16 18h3v1h-3zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h2v1h-2zM32 18h2v1h-2zM35 18h1v1h-1zM4 19h3v1h-3zM8 19h1v1h-1zM15 19h1v1h-1zM18 19h2v1h-2zM22 19h2v1h-2zM28 19h4v1h-4zM33 19h2v1h-2zM36 19h1v1h-1zM5 20h3v1h-3zM10 20h1v1h-1zM14 20h1v1h-1zM20 20h1v1h-1zM23 20h1v1h-1zM25 20h2v1h-2zM29 20h1v1h-1zM33 20h1v1h-1zM35 20h1v1h-1zM8 21h2v1h-2zM12 21h2v1h-2zM17 21h1v1h-1zM19 21h1v1h-1zM21 21h5v1h-5zM27 21h2v1h-2zM31 21h1v1h-1zM34 21h3v1h-3zM4 22h3v1h-3zM8 22h3v1h-3zM12 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM23 22h2v1h-2zM27 22h1v1h-1zM29 22h2v1h-2zM32 22h2v1h-2zM35 22h2v1h-2zM5 23h1v1h-1zM8 23h2v1h-2zM11 23h4v1h-4zM18 23h1v1h-1zM20 23h3v1h-3zM24 23h2v1h-2zM30 23h2v1h-2zM33 23h3v1h-3zM5 24h1v1h-1zM7 24h1v1h-1zM9 24h3v1h-3zM19 24h2v1h-2zM24 24h3v1h-3zM28 24h2v1h-2zM31 24h3v1h-3zM36 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM11 25h1v1h-1zM14 25h3v1h-3zM20 25h3v1h-3zM24 25h4v1h-4zM29 25h4v1h-4zM36 25h1v1h-1zM4 26h1v1h-1zM7 26h2v1h-2zM10 26h3v1h-3zM15 26h1v1h-1zM18 26h4v1h-4zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM34 26h2v1h-2zM4 27h1v1h-1zM14 27h1v1h-1zM18 27h1v1h-1zM22 27h1v1h-1zM28 27h1v1h-1zM30 27h2v1h-2zM33 27h2v1h-2zM4 28h2v1h-2zM7 28h5v1h-5zM13 28h3v1h-3zM18 28h2v1h-2zM23 28h1v1h-1zM25 28h1v1h-1zM28 28h5v1h-5zM34 28h1v1h-1zM12 29h1v1h-1zM17 29h1v1h-1zM19 29h1v1h-1zM23 29h1v1h-1zM27 29h2v1h-2zM32 29h1v1h-1zM34 29h3v1h-3zM4 30h7v1h-7zM13 30h1v1h-1zM15 30h2v1h-2zM18 30h3v1h-3zM22 30h1v1h-1zM25 30h1v1h-1zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h4v1h-4zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM15 31h3v1h-3zM19 31h2v1h-2zM24 31h1v1h-1zM27 31h2v1h-2zM32 31h3v1h-3zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM13 32h2v1h-2zM17 32h3v1h-3zM22 32h2v1h-2zM25 32h1v1h-1zM28 32h5v1h-5zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM13 33h1v1h-1zM20 33h1v1h-1zM24 33h6v1h-6zM31 33h2v1h-2zM34 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM16 34h3v1h-3zM20 34h2v1h-2zM24 34h2v1h-2zM27 34h3v1h-3zM31 34h6v1h-6zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h8v1h-8zM22 35h3v1h-3zM27 35h2v1h-2zM32 35h3v1h-3zM4 36h7v1h-7zM12 36h2v1h-2zM15 36h4v1h-4zM20 36h5v1h-5zM27 36h2v1h-2zM30 36h1v1h-1zM34 36h2v1h-2z"/></symbol><symbol id="qr-evm" viewBox="0 0 37 37"><rect width="37" height="37" fill="#fff"/><path fill="#14120f" d="M4 4h7v1h-7zM14 4h2v1h-2zM19 4h3v1h-3zM23 4h1v1h-1zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM15 5h2v1h-2zM18 5h2v1h-2zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM15 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h4v1h-4zM21 7h2v1h-2zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h2v1h-2zM15 8h1v1h-1zM20 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h3v1h-3zM16 9h2v1h-2zM19 9h2v1h-2zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h1v1h-1zM15 11h2v1h-2zM22 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM14 12h1v1h-1zM17 12h3v1h-3zM21 12h4v1h-4zM26 12h5v1h-5zM4 13h2v1h-2zM7 13h3v1h-3zM11 13h2v1h-2zM14 13h2v1h-2zM19 13h2v1h-2zM23 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM31 13h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM13 14h2v1h-2zM16 14h2v1h-2zM19 14h1v1h-1zM21 14h2v1h-2zM27 14h4v1h-4zM4 15h1v1h-1zM7 15h2v1h-2zM12 15h2v1h-2zM15 15h1v1h-1zM22 15h2v1h-2zM26 15h1v1h-1zM28 15h2v1h-2zM31 15h2v1h-2zM4 16h9v1h-9zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h2v1h-2zM25 16h1v1h-1zM27 16h1v1h-1zM6 17h1v1h-1zM9 17h1v1h-1zM11 17h2v1h-2zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h2v1h-2zM31 17h1v1h-1zM4 18h4v1h-4zM10 18h1v1h-1zM12 18h2v1h-2zM16 18h1v1h-1zM19 18h1v1h-1zM24 18h2v1h-2zM27 18h1v1h-1zM30 18h1v1h-1zM4 19h6v1h-6zM13 19h1v1h-1zM18 19h1v1h-1zM22 19h1v1h-1zM25 19h5v1h-5zM31 19h1v1h-1zM4 20h1v1h-1zM8 20h3v1h-3zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM31 20h2v1h-2zM4 21h1v1h-1zM6 21h3v1h-3zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h5v1h-5zM22 21h3v1h-3zM26 21h1v1h-1zM28 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM7 22h2v1h-2zM10 22h1v1h-1zM19 22h4v1h-4zM29 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h2v1h-2zM16 23h1v1h-1zM18 23h2v1h-2zM22 23h1v1h-1zM25 23h1v1h-1zM27 23h2v1h-2zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM15 24h2v1h-2zM18 24h2v1h-2zM21 24h2v1h-2zM24 24h8v1h-8zM12 25h2v1h-2zM16 25h1v1h-1zM20 25h1v1h-1zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM4 26h7v1h-7zM17 26h1v1h-1zM19 26h2v1h-2zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h3v1h-3zM22 27h1v1h-1zM24 27h1v1h-1zM28 27h2v1h-2zM31 27h2v1h-2zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h1v1h-1zM15 28h2v1h-2zM19 28h3v1h-3zM24 28h5v1h-5zM31 28h2v1h-2zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h3v1h-3zM22 29h2v1h-2zM27 29h1v1h-1zM29 29h1v1h-1zM31 29h2v1h-2zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h3v1h-3zM16 30h2v1h-2zM19 30h1v1h-1zM21 30h1v1h-1zM25 30h1v1h-1zM28 30h1v1h-1zM30 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h2v1h-2zM20 31h1v1h-1zM22 31h4v1h-4zM27 31h3v1h-3zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h1v1h-1zM14 32h3v1h-3zM18 32h2v1h-2zM25 32h2v1h-2zM28 32h1v1h-1zM30 32h1v1h-1z"/></symbol><symbol id="qr-tron" viewBox="0 0 37 37"><rect width="37" height="37" fill="#fff"/><path fill="#14120f" d="M4 4h7v1h-7zM15 4h1v1h-1zM19 4h2v1h-2zM24 4h1v1h-1zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM16 5h3v1h-3zM20 5h1v1h-1zM22 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h4v1h-4zM17 6h1v1h-1zM19 6h1v1h-1zM23 6h2v1h-2zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM20 7h1v1h-1zM23 7h2v1h-2zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM15 8h1v1h-1zM19 8h2v1h-2zM23 8h2v1h-2zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h2v1h-2zM19 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h1v1h-1zM15 11h1v1h-1zM18 11h3v1h-3zM23 11h2v1h-2zM4 12h1v1h-1zM10 12h1v1h-1zM12 12h5v1h-5zM25 12h2v1h-2zM29 12h3v1h-3zM4 13h2v1h-2zM7 13h2v1h-2zM11 13h1v1h-1zM13 13h2v1h-2zM16 13h2v1h-2zM20 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM27 13h2v1h-2zM30 13h2v1h-2zM4 14h1v1h-1zM6 14h3v1h-3zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM17 14h4v1h-4zM25 14h2v1h-2zM28 14h2v1h-2zM4 15h2v1h-2zM7 15h3v1h-3zM13 15h3v1h-3zM17 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM26 15h3v1h-3zM31 15h2v1h-2zM5 16h1v1h-1zM9 16h2v1h-2zM14 16h1v1h-1zM17 16h1v1h-1zM19 16h3v1h-3zM24 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM32 16h1v1h-1zM4 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM20 17h1v1h-1zM23 17h2v1h-2zM26 17h4v1h-4zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h3v1h-3zM13 18h4v1h-4zM19 18h1v1h-1zM21 18h1v1h-1zM25 18h1v1h-1zM27 18h2v1h-2zM4 19h1v1h-1zM7 19h2v1h-2zM13 19h1v1h-1zM19 19h2v1h-2zM22 19h4v1h-4zM28 19h4v1h-4zM4 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM14 20h1v1h-1zM20 20h2v1h-2zM23 20h1v1h-1zM27 20h2v1h-2zM30 20h3v1h-3zM4 21h2v1h-2zM9 21h1v1h-1zM11 21h1v1h-1zM14 21h2v1h-2zM17 21h4v1h-4zM24 21h2v1h-2zM27 21h3v1h-3zM4 22h3v1h-3zM8 22h1v1h-1zM10 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM22 22h4v1h-4zM27 22h1v1h-1zM29 22h2v1h-2zM32 22h1v1h-1zM4 23h1v1h-1zM6 23h2v1h-2zM11 23h1v1h-1zM13 23h2v1h-2zM16 23h2v1h-2zM20 23h1v1h-1zM22 23h1v1h-1zM24 23h2v1h-2zM28 23h2v1h-2zM4 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM15 24h2v1h-2zM18 24h1v1h-1zM21 24h1v1h-1zM24 24h5v1h-5zM30 24h1v1h-1zM12 25h1v1h-1zM18 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h3v1h-3zM4 26h7v1h-7zM13 26h1v1h-1zM15 26h2v1h-2zM19 26h2v1h-2zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h2v1h-2zM4 27h1v1h-1zM10 27h1v1h-1zM15 27h2v1h-2zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h2v1h-2zM28 27h2v1h-2zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM13 28h1v1h-1zM15 28h7v1h-7zM23 28h7v1h-7zM31 28h2v1h-2zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM14 29h1v1h-1zM18 29h1v1h-1zM20 29h4v1h-4zM25 29h1v1h-1zM28 29h2v1h-2zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM14 30h2v1h-2zM19 30h3v1h-3zM23 30h1v1h-1zM26 30h4v1h-4zM31 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM22 31h3v1h-3zM27 31h4v1h-4zM32 31h1v1h-1zM4 32h7v1h-7zM12 32h1v1h-1zM15 32h1v1h-1zM19 32h5v1h-5zM25 32h4v1h-4z"/></symbol><symbol id="qr-btc" viewBox="0 0 41 41"><rect width="41" height="41" fill="#fff"/><path fill="#14120f" d="M4 4h7v1h-7zM15 4h3v1h-3zM19 4h3v1h-3zM23 4h1v1h-1zM27 4h2v1h-2zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM17 5h3v1h-3zM22 5h1v1h-1zM25 5h1v1h-1zM27 5h2v1h-2zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h2v1h-2zM17 6h1v1h-1zM19 6h2v1h-2zM22 6h1v1h-1zM24 6h1v1h-1zM27 6h1v1h-1zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h2v1h-2zM16 7h9v1h-9zM26 7h2v1h-2zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM14 8h3v1h-3zM18 8h1v1h-1zM22 8h3v1h-3zM26 8h2v1h-2zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h3v1h-3zM16 9h6v1h-6zM23 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM14 11h1v1h-1zM16 11h1v1h-1zM19 11h4v1h-4zM25 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM24 12h6v1h-6zM31 12h1v1h-1zM4 13h2v1h-2zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h2v1h-2zM16 13h3v1h-3zM20 13h3v1h-3zM24 13h3v1h-3zM28 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM36 13h1v1h-1zM5 14h2v1h-2zM9 14h2v1h-2zM12 14h3v1h-3zM17 14h2v1h-2zM20 14h1v1h-1zM22 14h2v1h-2zM29 14h1v1h-1zM32 14h5v1h-5zM4 15h1v1h-1zM8 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM22 15h2v1h-2zM25 15h2v1h-2zM29 15h1v1h-1zM32 15h2v1h-2zM35 15h1v1h-1zM4 16h1v1h-1zM7 16h2v1h-2zM10 16h2v1h-2zM13 16h2v1h-2zM18 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM24 16h2v1h-2zM28 16h4v1h-4zM33 16h1v1h-1zM36 16h1v1h-1zM4 17h2v1h-2zM9 17h1v1h-1zM11 17h2v1h-2zM14 17h1v1h-1zM16 17h4v1h-4zM22 17h1v1h-1zM24 17h3v1h-3zM28 17h1v1h-1zM30 17h1v1h-1zM32 17h2v1h-2zM36 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h3v1h-3zM14 18h1v1h-1zM19 18h5v1h-5zM25 18h3v1h-3zM30 18h3v1h-3zM35 18h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM14 19h3v1h-3zM20 19h3v1h-3zM24 19h2v1h-2zM27 19h4v1h-4zM35 19h2v1h-2zM4 20h2v1h-2zM9 20h3v1h-3zM13 20h1v1h-1zM19 20h4v1h-4zM24 20h4v1h-4zM30 20h1v1h-1zM32 20h1v1h-1zM35 20h2v1h-2zM4 21h1v1h-1zM6 21h3v1h-3zM13 21h2v1h-2zM16 21h1v1h-1zM20 21h3v1h-3zM27 21h3v1h-3zM33 21h1v1h-1zM6 22h1v1h-1zM9 22h2v1h-2zM14 22h5v1h-5zM20 22h2v1h-2zM24 22h3v1h-3zM31 22h2v1h-2zM34 22h3v1h-3zM5 23h5v1h-5zM11 23h1v1h-1zM13 23h3v1h-3zM18 23h3v1h-3zM23 23h1v1h-1zM25 23h3v1h-3zM30 23h2v1h-2zM9 24h4v1h-4zM16 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM25 24h1v1h-1zM27 24h3v1h-3zM33 24h1v1h-1zM35 24h1v1h-1zM5 25h1v1h-1zM8 25h1v1h-1zM14 25h2v1h-2zM18 25h2v1h-2zM21 25h1v1h-1zM23 25h1v1h-1zM25 25h1v1h-1zM28 25h3v1h-3zM35 25h2v1h-2zM4 26h3v1h-3zM9 26h2v1h-2zM13 26h2v1h-2zM16 26h2v1h-2zM20 26h2v1h-2zM23 26h1v1h-1zM29 26h2v1h-2zM33 26h2v1h-2zM36 26h1v1h-1zM5 27h1v1h-1zM8 27h1v1h-1zM11 27h1v1h-1zM13 27h4v1h-4zM18 27h2v1h-2zM25 27h3v1h-3zM29 27h1v1h-1zM31 27h2v1h-2zM35 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM18 28h1v1h-1zM21 28h2v1h-2zM24 28h2v1h-2zM28 28h6v1h-6zM36 28h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM20 29h5v1h-5zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h2v1h-2zM35 29h2v1h-2zM4 30h7v1h-7zM13 30h2v1h-2zM16 30h2v1h-2zM20 30h3v1h-3zM25 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM17 31h3v1h-3zM21 31h2v1h-2zM24 31h2v1h-2zM27 31h2v1h-2zM32 31h1v1h-1zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM13 32h1v1h-1zM18 32h1v1h-1zM22 32h2v1h-2zM25 32h1v1h-1zM28 32h5v1h-5zM35 32h1v1h-1zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h3v1h-3zM17 33h4v1h-4zM22 33h1v1h-1zM25 33h4v1h-4zM30 33h4v1h-4zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM17 34h1v1h-1zM19 34h3v1h-3zM28 34h1v1h-1zM31 34h4v1h-4zM36 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h4v1h-4zM21 35h3v1h-3zM25 35h2v1h-2zM28 35h1v1h-1zM4 36h7v1h-7zM12 36h1v1h-1zM16 36h2v1h-2zM19 36h1v1h-1zM22 36h1v1h-1zM24 36h2v1h-2zM28 36h2v1h-2zM31 36h1v1h-1zM35 36h1v1h-1z"/></symbol></svg>
+<main>
+  <header class="brands">
+    <a class="mark" href="/en" aria-label="KROV, home">
+      <img src="/logo.svg" width="34" height="34" alt="">
+      <span>KROV</span>
+    </a>
+    <span class="rule" aria-hidden="true"></span>
+    <p class="place">Barič&nbsp;·&nbsp;Srbija</p>
+    <a class="lang" href="/" lang="sr-Latn" hreflang="sr-Latn" aria-label="SR">SR</a>
+  </header>
+
+  <section class="say">
+    <h1>A roof over<br><em>Barič</em></h1>
+
+    <p class="lead">On 12 December 2026 explosions at the Prva iskra factory killed and injured people and wrecked houses in Barič, near Belgrade. Families are still out of their homes. <a href="https://www.aljazeera.com/news/2026/12/12/huge-blasts-at-serbian-explosives-factory-force-evacuation-of-residents" rel="noopener noreferrer" target="_blank">Read what happened on Al&nbsp;Jazeera</a>.</p>
+
+    <p id="total"><b></b><span></span></p>
+
+    <dl class="ledger">
+      <div>
+        <dt><span>01</span>Who gets the money</dt>
+        <dd>KROV — a small group of people from Barič and Belgrade who live here and know the families. Not a registered foundation, and we say so plainly. The five wallets on this page are the only ones that belong to this effort.</dd>
+      </div>
+      <div>
+        <dt><span>02</span>What it is for</dt>
+        <dd>Rebuilding houses and replacing what burned: roofs, windows, heating, furniture. Money goes out in direct payments to families, and every payment gets posted with the amount and what it covered.</dd>
+      </div>
+      <div>
+        <dt><span>03</span>What this page does not do</dt>
+        <dd>It never connects to your wallet, never asks you to sign anything, and nobody from KROV will message you first asking for money. If someone does, it is not us.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="give" aria-label="Donate">
+    <input type="radio" name="net" id="n-sol" aria-label="Donate on Solana" checked>
+    <input type="radio" name="net" id="n-eth" aria-label="Donate on Ethereum">
+    <input type="radio" name="net" id="n-bnb" aria-label="Donate on BNB Chain">
+    <input type="radio" name="net" id="n-tron" aria-label="Donate on Tron">
+    <input type="radio" name="net" id="n-btc" aria-label="Donate in Bitcoin">
+
+    <div class="nets">
+      <label for="n-sol">Solana</label>
+      <label for="n-eth">Ethereum</label>
+      <label for="n-bnb">BNB</label>
+      <label for="n-tron">Tron</label>
+      <label for="n-btc">BTC</label>
+    </div>
+
+    <p class="safe"><b>No wallet connect.</b> This page never connects to your wallet and cannot take anything from it. You send the money yourself, like any normal transfer.</p>
+
+    <!-- SOLANA -->
+    <div class="net" data-net="sol">
+      <input type="radio" name="coin-sol" aria-label="Send SOL" id="c-SOL" checked>
+      <input type="radio" name="coin-sol" aria-label="Send USDC" id="c-USDC">
+      <input type="radio" name="coin-sol" aria-label="Send USDT" id="c-USDT">
+
+      <div class="tabs">
+        <label for="c-SOL">SOL</label>
+        <label for="c-USDC">USDC</label>
+        <label for="c-USDT">USDT</label>
+      </div>
+
+      <div class="panel" data-coin="SOL">
+        <svg class="qr" role="img" aria-label="QR code to send SOL on Solana"><use href="#qr-sol"/></svg>
+        <a class="btn" href="solana:DsRqf5YAJau1Ju5NL84eFFvNt354PHjy7gxPDo4BRXa6?label=KROV%20Baric" rel="noopener noreferrer">Open wallet, send SOL</a>
+      </div>
+
+      <div class="panel" data-coin="USDC">
+        <svg class="qr" role="img" aria-label="QR code to send USDC on Solana"><use href="#qr-sol"/></svg>
+        <a class="btn" href="solana:DsRqf5YAJau1Ju5NL84eFFvNt354PHjy7gxPDo4BRXa6?spl-token=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amp;label=KROV%20Baric" rel="noopener noreferrer">Open wallet, send USDC</a>
+      </div>
+
+      <div class="panel" data-coin="USDT">
+        <svg class="qr" role="img" aria-label="QR code to send USDT on Solana"><use href="#qr-sol"/></svg>
+        <a class="btn" href="solana:DsRqf5YAJau1Ju5NL84eFFvNt354PHjy7gxPDo4BRXa6?spl-token=Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB&amp;label=KROV%20Baric" rel="noopener noreferrer">Open wallet, send USDT</a>
+      </div>
+
+      <p class="hint" role="status"></p>
+      <p class="works">Scan with Phantom, Solflare, Backpack or another Solana wallet.</p>
+
+      <div class="addr">
+        <span>Or copy the address — same for all three coins</span>
+        <code translate="no" class="notranslate">DsRqf5YAJau1Ju5NL84eFFvNt354PHjy7gxPDo4BRXa6</code>
+        <div class="row">
+          <button class="copy" type="button" aria-live="polite">Copy address</button>
+          <a href="https://solscan.io/account/DsRqf5YAJau1Ju5NL84eFFvNt354PHjy7gxPDo4BRXa6" rel="noopener noreferrer" target="_blank">See everything sent so far</a>
+        </div>
+      </div>
+
+      <div class="proof">
+        <p><b>Check it before you send.</b> Your wallet must show the address starting <b>DsRqf5…</b> and ending <b>…4BRXa6</b>. KROV will never message you first asking for money.</p>
+        <a href="https://solscan.io/account/DsRqf5YAJau1Ju5NL84eFFvNt354PHjy7gxPDo4BRXa6" rel="noopener noreferrer" target="_blank">Verify on Solscan</a>
+      </div>
+
+      <p class="note"><b>Solana network only.</b> SOL, USDC and USDT all arrive at this one address, as native SOL or as SPL tokens.</p>
+    </div>
+
+    <!-- ETHEREUM -->
+    <div class="net" data-net="eth">
+      <input type="radio" name="coin-eth" aria-label="Send ETH" id="e-ETH" checked>
+      <input type="radio" name="coin-eth" aria-label="Send USDC" id="e-USDC">
+      <input type="radio" name="coin-eth" aria-label="Send USDT" id="e-USDT">
+
+      <div class="tabs">
+        <label for="e-ETH">ETH</label>
+        <label for="e-USDC">USDC</label>
+        <label for="e-USDT">USDT</label>
+      </div>
+
+      <div class="panel" data-coin="ETH">
+        <svg class="qr" role="img" aria-label="QR code to send ETH on Ethereum"><use href="#qr-evm"/></svg>
+        <a class="btn" href="https://link.metamask.io/send/0xFCFA9Fa671724B10aB958424B4fF3aBbCbDbb19B@1" rel="noopener noreferrer">Open MetaMask, send ETH</a>
+      </div>
+
+      <div class="panel" data-coin="USDC">
+        <svg class="qr" role="img" aria-label="QR code to send USDC on Ethereum"><use href="#qr-evm"/></svg>
+        <a class="btn" href="https://link.metamask.io/send/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48@1/transfer?address=0xFCFA9Fa671724B10aB958424B4fF3aBbCbDbb19B" rel="noopener noreferrer">Open MetaMask, send USDC</a>
+      </div>
+
+      <div class="panel" data-coin="USDT">
+        <svg class="qr" role="img" aria-label="QR code to send USDT on Ethereum"><use href="#qr-evm"/></svg>
+        <a class="btn" href="https://link.metamask.io/send/0xdAC17F958D2ee523a2206206994597C13D831ec7@1/transfer?address=0xFCFA9Fa671724B10aB958424B4fF3aBbCbDbb19B" rel="noopener noreferrer">Open MetaMask, send USDT</a>
+      </div>
+
+      <p class="hint" role="status"></p>
+      <p class="works">Scan with MetaMask, Rabby, Trust or another Ethereum wallet.</p>
+
+      <div class="addr">
+        <span>Or copy the address — same for all three coins</span>
+        <code translate="no" class="notranslate">0xFCFA9Fa671724B10aB958424B4fF3aBbCbDbb19B</code>
+        <div class="row">
+          <button class="copy" type="button" aria-live="polite">Copy address</button>
+          <a href="https://etherscan.io/address/0xFCFA9Fa671724B10aB958424B4fF3aBbCbDbb19B" rel="noopener noreferrer" target="_blank">See everything sent so far</a>
+        </div>
+      </div>
+
+      <div class="proof">
+        <p><b>Check it before you send.</b> Your wallet must show the address starting <b>0xFCFA…</b> and ending <b>…Dbb19B</b>. KROV will never message you first asking for money.</p>
+        <a href="https://etherscan.io/address/0xFCFA9Fa671724B10aB958424B4fF3aBbCbDbb19B" rel="noopener noreferrer" target="_blank">Verify on Etherscan</a>
+      </div>
+
+      <p class="note"><b>Ethereum network only.</b> ETH and ERC20 tokens land here. Do not send BEP20 or TRC20 USDT to this address — that is the BNB and Tron tabs, and a wrong-network send is gone.</p>
+    </div>
+
+    <!-- BNB CHAIN -->
+    <div class="net" data-net="bnb">
+      <div class="panel solo">
+        <svg class="qr" role="img" aria-label="QR code to send USDT on BNB Chain"><use href="#qr-evm"/></svg>
+        <a class="btn" href="https://link.metamask.io/send/0x55d398326f99059fF775485246999027B3197955@56/transfer?address=0xFCFA9Fa671724B10aB958424B4fF3aBbCbDbb19B" rel="noopener noreferrer">Open MetaMask, send USDT (BEP20)</a>
+      </div>
+
+      <p class="hint" role="status"></p>
+      <p class="works">Scan with MetaMask, Trust Wallet, Rabby or another BNB Chain wallet.</p>
+
+      <div class="addr">
+        <span>Or copy the address</span>
+        <code translate="no" class="notranslate">0xFCFA9Fa671724B10aB958424B4fF3aBbCbDbb19B</code>
+        <div class="row">
+          <button class="copy" type="button" aria-live="polite">Copy address</button>
+          <a href="https://bscscan.com/address/0xFCFA9Fa671724B10aB958424B4fF3aBbCbDbb19B" rel="noopener noreferrer" target="_blank">See everything sent so far</a>
+        </div>
+      </div>
+
+      <div class="proof">
+        <p><b>Check it before you send.</b> The address is the same text as the Ethereum one, but this transfer must be on <b>BNB Smart Chain</b>. Your wallet should say BEP20, chain 56.</p>
+        <a href="https://bscscan.com/address/0xFCFA9Fa671724B10aB958424B4fF3aBbCbDbb19B" rel="noopener noreferrer" target="_blank">Verify on BscScan</a>
+      </div>
+
+      <p class="note"><b>BNB Smart Chain only (BEP20).</b> Same address, different network than Ethereum. USDT here is the BEP20 contract, not ERC20.</p>
+    </div>
+
+    <!-- TRON -->
+    <div class="net" data-net="tron">
+      <div class="panel solo">
+        <svg class="qr" role="img" aria-label="QR code to send USDT on Tron"><use href="#qr-tron"/></svg>
+        <a class="btn" href="tronlinkoutside://pull.activity?param=%7B%22action%22%3A%22open%22%2C%22protocol%22%3A%22TronLink%22%2C%22version%22%3A%221.0%22%7D" data-copy="TKGq4daeEBQTzcYzUdJjfn9UUVreN1EMzE" rel="noopener noreferrer">Open TronLink, send USDT</a>
+      </div>
+
+      <p class="hint" role="status"></p>
+      <p class="works">Scan with TronLink, Trust, Exodus or another Tron wallet.</p>
+
+      <div class="addr">
+        <span>Or copy the address</span>
+        <code translate="no" class="notranslate">TKGq4daeEBQTzcYzUdJjfn9UUVreN1EMzE</code>
+        <div class="row">
+          <button class="copy" type="button" aria-live="polite">Copy address</button>
+          <a href="https://tronscan.org/#/address/TKGq4daeEBQTzcYzUdJjfn9UUVreN1EMzE" rel="noopener noreferrer" target="_blank">See everything sent so far</a>
+        </div>
+      </div>
+
+      <div class="proof">
+        <p><b>Check it before you send.</b> Your wallet must show the address starting <b>TKGq4d…</b> and ending <b>…1EMzE</b>.</p>
+        <a href="https://tronscan.org/#/address/TKGq4daeEBQTzcYzUdJjfn9UUVreN1EMzE" rel="noopener noreferrer" target="_blank">Verify on Tronscan</a>
+      </div>
+
+      <p class="note"><b>USDT only, on the Tron network (TRC20).</b> Do not send TRX or other Tron tokens here.</p>
+    </div>
+
+    <!-- BITCOIN -->
+    <div class="net" data-net="btc">
+      <div class="panel solo">
+        <svg class="qr" role="img" aria-label="QR code to send Bitcoin"><use href="#qr-btc"/></svg>
+        <a class="btn" href="bitcoin:bc1qe32advjetsy6700qc89tr3e5xezjasmceqjn3w?label=KROV%20Baric" rel="noopener noreferrer">Open wallet, send BTC</a>
+      </div>
+
+      <p class="hint" role="status"></p>
+      <p class="works">Scan with any Bitcoin wallet — BlueWallet, Sparrow, Muun, Phoenix.</p>
+
+      <div class="addr">
+        <span>Or copy the address</span>
+        <code translate="no" class="notranslate">bc1qe32advjetsy6700qc89tr3e5xezjasmceqjn3w</code>
+        <div class="row">
+          <button class="copy" type="button" aria-live="polite">Copy address</button>
+          <a href="https://mempool.space/address/bc1qe32advjetsy6700qc89tr3e5xezjasmceqjn3w" rel="noopener noreferrer" target="_blank">See everything sent so far</a>
+        </div>
+      </div>
+
+      <div class="proof">
+        <p><b>Check it before you send.</b> A native SegWit address, starting <b>bc1q</b> and ending <b>…qjn3w</b>.</p>
+        <a href="https://mempool.space/address/bc1qe32advjetsy6700qc89tr3e5xezjasmceqjn3w" rel="noopener noreferrer" target="_blank">Verify on mempool.space</a>
+      </div>
+
+      <p class="note"><b>Bitcoin network only.</b> Not Bitcoin Cash, not Lightning, not wrapped BTC on another chain.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>KROV · Barič, Srbija</span>
+    <span>Wallets verified against this page only</span>
+  </footer>
+</main>
+<script src="/total.js"></script>
+<script src="/copy.js"></script>
+</body>
+</html>

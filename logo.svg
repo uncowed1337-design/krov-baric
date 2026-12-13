@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="KROV">
+  <title>KROV</title>
+  <rect width="48" height="48" rx="10" fill="#14120f"/>
+  <!-- roof: one gable, drawn as a single stroke with a mitred apex -->
+  <path d="M7.5 23.5 24 7.5l16.5 16" fill="none" stroke="#f0a34a" stroke-width="4.2" stroke-linecap="square"/>
+  <!-- walls, with the doorway cut straight down through the bottom edge -->
+  <path d="M13 23.5V40.5h7.5V29.5h7V40.5H35V23.5" fill="none" stroke="#f2ece1" stroke-width="4.2" stroke-linecap="square"/>
+</svg>
