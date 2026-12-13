@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .cache/
 .vercel/
+# local ops helpers, not part of the site
+push.py

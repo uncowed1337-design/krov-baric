@@ -6,6 +6,11 @@ explosion on 12 December 2026. Serbian at `/`, English at `/en`.
 **Live:** https://krov-baric.vercel.app
 **Repo:** https://github.com/uncowed1337-design/krov-baric
 
+Only one address is public. The per-deployment `*-<hash>-*.vercel.app` URL that
+Vercel creates for every build is behind Vercel authentication, and the
+account-named aliases (`<project>-<owner>.vercel.app`,
+`<project>-git-main-<owner>.vercel.app`) have been deleted, so they return 404.
+
 No framework, no build step at runtime. One page, one stylesheet, two small
 scripts, an inline QR sprite, seven self-hosted woff2 files.
 
