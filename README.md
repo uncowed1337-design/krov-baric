@@ -3,6 +3,9 @@
 Crypto donation page for the families left without homes after the Barič
 explosion on 12 December 2026. Serbian at `/`, English at `/en`.
 
+**Live:** https://krov-baric.vercel.app
+**Repo:** https://github.com/uncowed1337-design/krov-baric
+
 No framework, no build step at runtime. One page, one stylesheet, two small
 scripts, an inline QR sprite, seven self-hosted woff2 files.
 
@@ -65,13 +68,22 @@ needs a paid plan, which is why BNB Chain is read from the public RPC instead.
 
 ## Deploy
 
-1. Push this folder to a repository.
-2. Import it on Vercel. `vercel.json` sets `cleanUrls`, security headers, and
-   long cache lifetimes for fonts and the OG image.
-3. Set `ETHERSCAN_API_KEY` in Project → Settings → Environment Variables.
-4. Point the production domain at it, and update the three URLs that carry the
-   domain: the `hreflang` trio, `og:url`/`canonical` in both pages, and
-   `sitemap.xml`.
+Already deployed. The Vercel project `krov-baric` is linked to the GitHub repo,
+so every push to `main` redeploys production.
+
+To rebuild from scratch:
+
+```powershell
+$env:ETHERSCAN_API_KEY = "..."
+python deploy.py <vercel-token> <team-id> uncowed1337-design/krov-baric krov-baric
+```
+
+`vercel.json` sets `cleanUrls`, security headers, and long cache lifetimes for
+fonts and the OG image. `ETHERSCAN_API_KEY` lives in the project's environment
+variables (production, preview, development).
+
+If you move to a real domain, update the three places that carry the hostname:
+the `hreflang` trio, `og:url`/`canonical` in both pages, and `sitemap.xml`.
 
 ## Files
 
