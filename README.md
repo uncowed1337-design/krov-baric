@@ -25,6 +25,24 @@ python dev.py            # http://127.0.0.1:8000
 `dev.py` serves the static files and answers `/api/total` from the real chain
 endpoints, so the page behaves exactly as it will in production.
 
+## The page, in order
+
+1. headline, lead, and the winter line — the honest deadline
+2. the money goal with a progress bar that reads from the wallets
+3. six houses, each with a name, a person count and the sum that house needs
+4. the price list, so an amount means something (sourced, with links)
+5. what the page does not do
+6. three things to verify before sending
+7. the donate panel: quick amounts, five networks, one QR per coin
+8. contact and sharing
+
+Quick amounts rewrite the wallet deep link so the sum arrives prefilled. That
+needs a euro rate, so `/api/total` returns prices alongside the total.
+
+Balances: Solana JSON-RPC, Etherscan v2, BSC public JSON-RPC, TronGrid,
+mempool.space. Prices: CoinGecko, falling back to Coinbase, keeping the last
+good quote per coin so a rate limit never renders an empty figure.
+
 ## Build
 
 ```powershell
