@@ -1,22 +1,26 @@
-// KROV — copy address, and tell the user what happened.
-// Progressive: with JS off the address is still selectable text and the
-// wallet deep link still works. This only adds the clipboard affordance.
+// KROV — copy an address, and say what happened.
+// Progressive: with JS off the address is still selectable text and the wallet
+// deep link still works. This only adds the clipboard affordance.
 (() => {
   "use strict";
 
-  const status = (node, msg) => {
-    node.textContent = msg;
-    node.classList.add("on");
-    clearTimeout(node._t);
-    node._t = setTimeout(() => {
-      node.textContent = "";
-      node.classList.remove("on");
-    }, 4000);
+  const isSr = (document.documentElement.lang || "en").toLowerCase().startsWith("sr");
+
+  const MSG = {
+    copied: isSr ? "Adresa je kopirana." : "Address copied.",
+    manual: isSr ? "Kopirajte ručno." : "Copy it manually.",
+    tron: isSr ? "Adresa je kopirana, nalepite je u TronLink." : "Address copied, paste it in TronLink.",
+    paste: isSr ? "Adresa je kopirana. Nalepite je u novčanik." : "Address copied. Paste it in your wallet.",
+    share: isSr ? "Link je kopiran." : "Link copied.",
   };
 
-  // The live region next to each network panel.
-  const hintFor = (el) =>
-    el.closest(".net")?.querySelector(".hint") ?? null;
+  const flash = (node, msg) => {
+    node.textContent = msg;
+    clearTimeout(node._t);
+    node._t = setTimeout(() => (node.textContent = ""), 4000);
+  };
+
+  const hintFor = (el) => el.closest(".net")?.querySelector(".hint") ?? null;
 
   async function write(text) {
     try {
@@ -41,41 +45,40 @@
     }
   }
 
-  document.addEventListener("click", async (e) => {
-    const btn = e.target.closest("button.copy");
-    if (!btn) return;
-
-    const addr = btn.closest(".net")?.querySelector("code");
-    if (!addr) return;
-
-    const text = addr.textContent.trim();
-    const ok = await write(text);
-
-    btn.textContent = ok ? "Copied" : "Select it manually";
-    setTimeout(() => {
-      btn.textContent = btn.dataset.label || "Copy address";
-    }, 2000);
-
-    const hint = hintFor(btn);
-    if (hint) {
-      status(hint, ok ? "Address copied. Paste it in your wallet." : "");
-    }
-  });
-
-  // TronLink's scheme carries no address, so the wallet link copies it first
-  // and then hands over to the app.
-  document.addEventListener("click", async (e) => {
-    const link = e.target.closest("a[data-copy]");
-    if (!link) return;
-    const ok = await write(link.dataset.copy);
-    const hint = hintFor(link);
-    if (hint && ok) {
-      status(hint, "Address copied. Paste it in TronLink.");
-    }
-  });
-
-  // Remember the original label so the reset never drifts.
   for (const b of document.querySelectorAll("button.copy")) {
     b.dataset.label = b.textContent.trim();
   }
+
+  document.addEventListener("click", async (e) => {
+    // 1. address copy
+    const btn = e.target.closest("button.copy");
+    if (btn) {
+      const addr = btn.closest(".net")?.querySelector("code");
+      if (!addr) return;
+      const ok = await write(addr.textContent.trim());
+      btn.textContent = ok ? MSG.copied : MSG.manual;
+      setTimeout(() => (btn.textContent = btn.dataset.label), 2200);
+      const hint = hintFor(btn);
+      if (hint) flash(hint, ok ? MSG.paste : "");
+      return;
+    }
+
+    // 2. share link
+    const share = e.target.closest("button.share-copy");
+    if (share) {
+      const ok = await write(share.dataset.link);
+      const label = share.textContent;
+      share.textContent = ok ? MSG.share : MSG.manual;
+      setTimeout(() => (share.textContent = label), 2200);
+      return;
+    }
+
+    // 3. TronLink's scheme carries no address, so copy first, then hand over
+    const link = e.target.closest("a[data-copy]");
+    if (link) {
+      const ok = await write(link.dataset.copy);
+      const hint = hintFor(link);
+      if (hint && ok) flash(hint, MSG.tron);
+    }
+  });
 })();

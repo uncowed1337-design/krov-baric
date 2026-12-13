@@ -120,27 +120,65 @@ def hexint(value: str | None) -> int:
 
 FALLBACK = {"USDT": 1.0, "USDC": 1.0}
 
+# last good quote per symbol, kept across requests so a rate limit never
+# degrades the page to "0 €"
+_last_good: dict[str, float] = {}
+
+COINGECKO_IDS = {
+    "solana": "SOL",
+    "ethereum": "ETH",
+    "binancecoin": "BNB",
+    "bitcoin": "BTC",
+    "tether": "USDT",
+    "usd-coin": "USDC",
+    "tron": "TRX",
+}
+
+COINBASE_PAIRS = {
+    "SOL": "SOL-USD",
+    "ETH": "ETH-USD",
+    "BNB": "BNB-USD",
+    "BTC": "BTC-USD",
+    "TRX": "TRX-USD",
+}
+
+
+def prices_coingecko() -> dict[str, float]:
+    ids = ",".join(COINGECKO_IDS)
+    raw = get(
+        "https://api.coingecko.com/api/v3/simple/price"
+        f"?ids={ids}&vs_currencies=usd"
+    )
+    return {
+        sym: float(raw[key]["usd"])
+        for key, sym in COINGECKO_IDS.items()
+        if key in raw and raw[key].get("usd")
+    }
+
+
+def prices_coinbase() -> dict[str, float]:
+    """Keyless second source; CoinGecko's free tier rate-limits hard."""
+    out: dict[str, float] = {}
+    for sym, pair in COINBASE_PAIRS.items():
+        try:
+            raw = get(f"https://api.coinbase.com/v2/prices/{pair}/spot")
+            out[sym] = float(raw["data"]["amount"])
+        except Exception:
+            continue
+    return out
+
 
 def prices() -> dict[str, float]:
-    ids = "solana,ethereum,binancecoin,bitcoin,tether,usd-coin,tron"
-    try:
-        raw = get(
-            "https://api.coingecko.com/api/v3/simple/price"
-            f"?ids={ids}&vs_currencies=usd"
-        )
-        return {
-            "SOL": float(raw["solana"]["usd"]),
-            "ETH": float(raw["ethereum"]["usd"]),
-            "BNB": float(raw["binancecoin"]["usd"]),
-            "BTC": float(raw["bitcoin"]["usd"]),
-            "USDT": float(raw["tether"]["usd"]),
-            "USDC": float(raw["usd-coin"]["usd"]),
-            "TRX": float(raw["tron"]["usd"]),
-        }
-    except Exception:
-        # stablecoins are the bulk of any donation page; a dead price feed must
-        # not zero the whole counter
-        return dict(FALLBACK)
+    for source in (prices_coingecko, prices_coinbase):
+        try:
+            fresh = source()
+        except Exception:
+            continue
+        if fresh:
+            _last_good.update(fresh)
+    merged = dict(FALLBACK)
+    merged.update(_last_good)
+    return merged
 
 
 # --- balances ---------------------------------------------------------------
@@ -381,7 +419,12 @@ def compute() -> dict[str, Any]:
             p = dict(FALLBACK)
 
     usd = sum(amt * p.get(sym, 0.0) for sym, amt in held.items())
-    return {"usd": int(round(usd)), "wallets": wallets}
+    # prices ride along so the quick-amount chips can turn euros into coin units
+    return {
+        "usd": int(round(usd)),
+        "wallets": wallets,
+        "prices": {k: p[k] for k in ("SOL", "ETH", "BNB", "BTC", "USDT", "USDC") if k in p},
+    }
 
 
 def body() -> dict[str, Any]:
