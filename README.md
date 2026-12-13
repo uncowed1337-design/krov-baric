@@ -6,10 +6,12 @@ explosion on 12 December 2026. Serbian at `/`, English at `/en`.
 **Live:** https://krov-baric.vercel.app
 **Repo:** https://github.com/uncowed1337-design/krov-baric
 
-Only one address is public. The per-deployment `*-<hash>-*.vercel.app` URL that
-Vercel creates for every build is behind Vercel authentication, and the
-account-named aliases (`<project>-<owner>.vercel.app`,
-`<project>-git-main-<owner>.vercel.app`) have been deleted, so they return 404.
+Only one address serves the site. The per-deployment `*-<hash>-*.vercel.app`
+URL that Vercel mints for every build sits behind Vercel authentication, and
+the account-named aliases (`<project>-<owner>.vercel.app`,
+`<project>-git-main-<owner>.vercel.app`) are deleted, so they return 404. The
+account slug itself was renamed to `krovbaric`, so no personal handle appears
+in any hostname the platform generates.
 
 No framework, no build step at runtime. One page, one stylesheet, two small
 scripts, an inline QR sprite, seven self-hosted woff2 files.
@@ -80,12 +82,18 @@ To rebuild from scratch:
 
 ```powershell
 $env:ETHERSCAN_API_KEY = "..."
-python deploy.py <vercel-token> <team-id> uncowed1337-design/krov-baric krov-baric
+$env:VERCEL_TOKEN = "..."
+python tidy.py $env:VERCEL_TOKEN <team-id> <project-id>
 ```
 
 `vercel.json` sets `cleanUrls`, security headers, and long cache lifetimes for
 fonts and the OG image. `ETHERSCAN_API_KEY` lives in the project's environment
 variables (production, preview, development).
+
+`tidy.py` is the housekeeping step: it points `krov-baric.vercel.app` at the
+newest ready deployment, deletes the auto-generated aliases, and removes every
+older deployment so its hash URL stops resolving. Run it after any push that
+you want to leave only one address behind.
 
 If you move to a real domain, update the three places that carry the hostname:
 the `hreflang` trio, `og:url`/`canonical` in both pages, and `sitemap.xml`.
