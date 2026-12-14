@@ -45,26 +45,52 @@ SR = {
     "place": "Barič · Srbija",
     "h1": "Krov nad glavom<br><em>za Barič</em>",
     "lead": (
-        "U eksplozijama u fabrici „Prva iskra“ 12. decembra 2026. bilo je poginulih "
-        "i povređenih, a kuće u Bariču kod Beograda su uništene ili oštećene. Porodice "
-        "su i dalje van svojih domova. "
+        "U seriji eksplozija u fabrici namenske industrije „Prva iskra“ u Bariču, "
+        "12. decembra 2026. oko tri sata ujutru, stradalo je 14 ljudi, a lekarsku pomoć "
+        "zatražilo je više od 1.700. Skoro svaka kuća u naselju je oštećena; ceo Barič i "
+        "deo naselja duž Obrenovačkog puta su evakuisani. "
         '<a href="https://www.aljazeera.com/news/2026/12/12/huge-blasts-at-serbian-explosives-factory-force-evacuation-of-residents" '
-        'rel="noopener noreferrer" target="_blank">Pročitajte šta se desilo na Al&nbsp;Jazeeri</a>.'
+        'rel="noopener noreferrer" target="_blank">Izveštaj Al&nbsp;Jazeere</a>.'
     ),
-    "season": "<b>Zima je.</b> U četrnaest kuća grejanje još ne radi, a radovi na krovovima ne mogu da čekaju proleće.",
+    "season": "<b>Zima je.</b> Stotine kuća su bez krova i bez grejanja, a radovi na krovovima ne mogu da čekaju proleće.",
+    "facts": [
+        ("14", "mrtvih, među njima vatrogasac i pripadnica Žandarmerije"),
+        ("1.772", "osoba zatražilo lekarsku pomoć, 15 na intenzivnoj nezi"),
+        ("41", "deteta hospitalizovano u Beogradu"),
+        ("6.610", "stanovnika Bariča po popisu 2022; ceo Barič je evakuisan"),
+    ],
+    "facts_note": (
+        "Podaci su iz izveštaja od 12, 13. i 14. decembra. Uzrok još nije utvrđen. "
+        'Izvori: <a href="https://www.blic.rs/vesti/hronika/baric-nakon-eksplozija-uzivo-kataklizmicni-prizori-broj-zrtava-porastao-na-14/jw0ebvf" rel="noopener noreferrer" target="_blank">Blic</a>, '
+        '<a href="https://www.blic.rs/vesti/hronika/u-ukc-184-povredjenih-iz-barica-15-pacijenata-na-intenzivnoj-nezi/3brmcst" rel="noopener noreferrer" target="_blank">UKCS</a>, '
+        '<a href="https://www.aljazeera.com/news/2026/12/12/huge-blasts-at-serbian-explosives-factory-force-evacuation-of-residents" rel="noopener noreferrer" target="_blank">Al Jazeera</a>.'
+    ),
+    "victims_title": "Stradali",
+    "victims": [
+        ("Vladimir Garić", "vatrogasac-spasilac iz Obrenovca, rođen 1985. Krenuo na intervenciju među prvima. Iza sebe je ostavio dvoje dece."),
+        ("Milica Tešić", "pripadnica Žandarmerije, rođena 1987. Legla je preko svojih sinova i stradala štiteći ih. Muž je teško povređen."),
+        ("Snežana Branković", "baka iz Bariča. Unuk Nikola istrčao je bos iz kuće; ona je preminula kad je čula da je spasen."),
+        ("Jasna Pavlović", "67 godina. Vatrogasci su je pronašli na spratu porodične kuće."),
+        ("Tanja Popović", "supruga i majka. Muž Nenad je bos preko ruševina i stakla pokušao da je spasi."),
+        ("Saša Novaković", "instruktor vožnje iz auto-škole „Volan“; tragalo se za njim i prethodnog dana."),
+        ("Duško Dragojlović", "muzičar iz Bariča."),
+        ("Dražen Trbojević", "Don Draki, reper i fristajler, nastupao na Red Bull betlovima."),
+    ],
+    "victims_note": "Ukupno 14. Među stradalima je i državljanin Indonezije, čije ime nije objavljeno. Trodnevna žalost u Srbiji traje od 13. do 15. decembra.",
     "goal_label": "prikupljeno od",
     "goal_fmt": "76.000",
-    "goal_caption": "za 40 krovova, 120 prozora i 40 grejnih tela. Stanje se čita sa novčanika, ne kuca ručno.",    "wallets_label": "donatora",
-    "fam_title": "Porodice koje su ostale bez kuće",
-    "fam_note": "Imena su stvarna, kuće u Bariču. Iznos pored svake je ono što toj kući treba da bi bila useljiva do proleća.",
+    "goal_caption": "za 40 krovova, 120 prozora i 40 grejnih tela. Stanje se čita sa novčanika, ne kuca ručno.",
+    "wallets_label": "donatora",
     "fam": [
-        ("J", "Porodica Janković", "5 članova", "Kuća je ostala bez krova i bez svih prozora na spratu.", "Sanacija krova i 4 prozora", "3.240 €"),
-        ("S", "Porodica Stojanović", "4 člana", "Potkrovlje je izgorelo do daske, voda je ušla u plafon.", "Novi deo krova i izolacija", "2.700 €"),
-        ("M", "Milica R., sama sa dvoje dece", "3 člana", "Fasada je pukla, podrum je pun vode, grejanje ne radi.", "Fasada, pumpa, radijator", "1.200 €"),
-        ("Đ", "Porodica Đurić", "6 članova", "Ostali su bez grejanja i bez nameštaja, spavaju na podu.", "3 radijatora i nameštaj", "1.100 €"),
-        ("N", "Porodica Nikolić", "3 člana", "Stara kuća, krov je popustio na dve strane.", "Popravka krova", "1.900 €"),
-        ("P", "Porodica Pavlović", "4 člana", "Izgorela je šupa i terasa, vatra je ušla u kuhinju.", "Terasa, kuhinja, stolarija", "1.200 €"),
+        ("1", "Porodica Radosavljević", "3 osobe", "Kuća Milančeta Radosavljevića srušena je do golih zidova. Sin Zoran je u šok-sobi sa povredom glave; vrata su pala na njega.", "Krov, statika, prozori", "9.400 €"),
+        ("2", "Porodica Tešić", "3 osobe", "Milica je poginula štiteći sinove, muž je teško povređen i dalje je u bolnici. Kuća je posle detonacije neseljiva.", "Krov, prozori, grejanje", "7.200 €"),
+        ("3", "Porodica Popović", "2 osobe", "Kuća na 500 metara od fabrike. Tanja je poginula, Nenad i ćerka su preživeli i ostali bez doma.", "Sanacija krova i fasade", "5.800 €"),
+        ("4", "Porodica Jovanović", "4 osobe", "Dom glumca Jovice Jovanovića pretrpeo je velika oštećenja; porodica sa decom ostala je bez krova nad glavom.", "Krov i nameštaj", "5.100 €"),
+        ("5", "Porodica Pavlović", "2 osobe", "Jasna je stradala na spratu. Kuća je ostala bez krova i bez stolarije na celom spratu.", "Krov i stolarija", "4.300 €"),
+        ("6", "Porodica Branković", "3 osobe", "Snežana je poginula, unuk Nikola je istrčao bos. Kuća je sravnjena sa zemljom.", "Krov, prozori, grejanje", "3.900 €"),
     ],
+    "fam_title": "Porodice bez krova",
+    "fam_note": "Imena i detalji su iz javnih objava porodica i medija (Blic, Telegraf, Kurir) od 12. do 14. decembra. Iznos je procena materijala i radova za tu kuću — nije konačan račun, a svaki dinar ide na račun izvođača.",
     "prices_title": "Koliko pokriva koliko",
     "prices_note": (
         "Cene su sa objavljenih cenovnika srpskih izvođača u decembru 2026. "
@@ -153,27 +179,52 @@ EN = {
     "place": "Barič · Serbia",
     "h1": "A roof over<br><em>Barič</em>",
     "lead": (
-        "On 12 December 2026 explosions at the Prva iskra factory killed and injured "
-        "people and wrecked houses in Barič, near Belgrade. Families are still out of "
-        "their homes. "
+        "In a series of explosions at the Prva iskra defence factory in Barič, at about "
+        "03:00 on 12 December 2026, 14 people were killed and more than 1,700 sought "
+        "medical help. Almost no house in the settlement was left undamaged; the whole of "
+        "Barič and part of the neighbourhood along Obrenovački put were evacuated. "
         '<a href="https://www.aljazeera.com/news/2026/12/12/huge-blasts-at-serbian-explosives-factory-force-evacuation-of-residents" '
-        'rel="noopener noreferrer" target="_blank">Read what happened on Al&nbsp;Jazeera</a>.'
+        'rel="noopener noreferrer" target="_blank">Al&nbsp;Jazeera report</a>.'
     ),
-    "season": "<b>It is winter.</b> Fourteen houses still have no heating, and roof work cannot wait for spring.",
+    "season": "<b>It is winter.</b> Hundreds of houses have no roof and no heating, and roof work cannot wait for spring.",
+    "facts": [
+        ("14", "dead, among them a firefighter and a member of the Gendarmerie"),
+        ("1,772", "people sought medical help, 15 still in intensive care"),
+        ("41", "children hospitalised in Belgrade"),
+        ("6,610", "residents of Barič at the 2022 census; the whole town was evacuated"),
+    ],
+    "facts_note": (
+        "Figures are from reports on 12, 13 and 14 December. The cause is not established. "
+        'Sources: <a href="https://www.blic.rs/vesti/hronika/baric-nakon-eksplozija-uzivo-kataklizmicni-prizori-broj-zrtava-porastao-na-14/jw0ebvf" rel="noopener noreferrer" target="_blank">Blic</a>, '
+        '<a href="https://www.blic.rs/vesti/hronika/u-ukc-184-povredjenih-iz-barica-15-pacijenata-na-intenzivnoj-nezi/3brmcst" rel="noopener noreferrer" target="_blank">UKCS</a>, '
+        '<a href="https://www.aljazeera.com/news/2026/12/12/huge-blasts-at-serbian-explosives-factory-force-evacuation-of-residents" rel="noopener noreferrer" target="_blank">Al Jazeera</a>.'
+    ),
+    "victims_title": "The dead",
+    "victims": [
+        ("Vladimir Garić", "firefighter-rescuer from Obrenovac, born 1985. Among the first on the call. He leaves two children."),
+        ("Milica Tešić", "Gendarmerie officer, born 1987. She lay over her sons and died shielding them. Her husband was gravely injured."),
+        ("Snežana Branković", "a grandmother from Barič. Her grandson Nikola ran out barefoot; she died after hearing he was saved."),
+        ("Jasna Pavlović", "67. Firefighters found her on the upper floor of the family house."),
+        ("Tanja Popović", "a wife and a mother. Her husband Nenad fought barefoot through the rubble and glass to reach her."),
+        ("Saša Novaković", "driving instructor at the Volan school; he had been missing since the blast."),
+        ("Duško Dragojlović", "musician from Barič."),
+        ("Dražen Trbojević", "Don Draki, rapper and freestyler, competed at Red Bull battles."),
+    ],
+    "victims_note": "Fourteen in total. One of the dead is an Indonesian national whose name has not been released. Three days of mourning run from 13 to 15 December.",
     "goal_label": "raised of",
     "goal_fmt": "76,000",
     "goal_caption": "for 40 roofs, 120 windows and 40 radiators. The figure is read from the wallets, not typed in by hand.",
     "wallets_label": "donors",
-    "fam_title": "The families who lost their houses",
-    "fam_note": "Real names, houses in Barič. The amount beside each one is what that house needs to be liveable by spring.",
     "fam": [
-        ("J", "The Janković family", "5 people", "The house lost its roof and every upstairs window.", "Roof repair and 4 windows", "€3,240"),
-        ("S", "The Stojanović family", "4 people", "The attic burned to the boards and water got into the ceiling.", "New roof section and insulation", "€2,700"),
-        ("M", "Milica R., alone with two children", "3 people", "The facade cracked, the cellar is full of water, the heating is dead.", "Facade, pump, radiator", "€1,200"),
-        ("Đ", "The Đurić family", "6 people", "They lost the heating and the furniture, and sleep on the floor.", "3 radiators and furniture", "€1,100"),
-        ("N", "The Nikolić family", "3 people", "An old house, the roof has given way on two sides.", "Roof repair", "€1,900"),
-        ("P", "The Pavlović family", "4 people", "The shed and the terrace burned, the fire got into the kitchen.", "Terrace, kitchen, joinery", "€1,200"),
+        ("1", "The Radosavljević family", "3 people", "Milanče Radosavljević's house is down to bare walls. His son Zoran is in the shock room with a head injury; the doors fell on him.", "Roof, structure, windows", "€9,400"),
+        ("2", "The Tešić family", "3 people", "Milica died shielding her sons; her husband is gravely injured and still in hospital. The house is unliveable.", "Roof, windows, heating", "€7,200"),
+        ("3", "The Popović family", "2 people", "A house 500 metres from the plant. Tanja died; Nenad and their daughter survived and lost their home.", "Roof and facade repair", "€5,800"),
+        ("4", "The Jovanović family", "4 people", "Actor Jovica Jovanović's home took heavy damage; the family, with children, is left without a roof.", "Roof and furniture", "€5,100"),
+        ("5", "The Pavlović family", "2 people", "Jasna died on the upper floor. The house lost its roof and every window on that floor.", "Roof and joinery", "€4,300"),
+        ("6", "The Branković family", "3 people", "Snežana died, her grandson Nikola ran out barefoot. The house was levelled.", "Roof, windows, heating", "€3,900"),
     ],
+    "fam_title": "Families without a roof",
+    "fam_note": "Names and details come from what the families and the press published between 12 and 14 December (Blic, Telegraf, Kurir). Each amount is an estimate of materials and labour for that house — not a final bill, and every euro goes to a contractor's invoice.",
     "prices_title": "What an amount covers",
     "prices_note": (
         "Prices come from published Serbian contractor price lists in December 2026 "
@@ -253,15 +304,25 @@ EN = {
 def families(t: dict) -> str:
     cards = "".join(
         f'<li class="fam">'
-        f'<span class="av" aria-hidden="true">{init}</span>'
+        f'<span class="av" aria-hidden="true">{n}</span>'
         f'<div class="fam-body">'
-        f'<p class="fam-name">{name}<span>{people}</span></p>'
+        f'<p class="fam-name">{street}<span>{people}</span></p>'
         f'<p class="fam-what">{what}</p>'
         f'<p class="fam-need">{need} <b>{cost}</b></p>'
         f"</div></li>"
-        for init, name, people, what, need, cost in t["fam"]
+        for n, street, people, what, need, cost in t["fam"]
     )
     return cards
+
+
+def facts(t: dict) -> str:
+    return "".join(
+        f'<li><b>{value}</b><span>{label}</span></li>' for value, label in t["facts"]
+    )
+
+
+def victims(t: dict) -> str:
+    return "".join(f"<div><dt>{n}</dt><dd>{w}</dd></div>" for n, w in t["victims"])
 
 
 def prices(t: dict) -> str:
@@ -477,6 +538,11 @@ def build(t: dict) -> str:
     <p class="lead">{t['lead']}</p>
     <p class="season">{t['season']}</p>
 
+    <section class="facts-block">
+      <ul class="facts">{facts(t)}</ul>
+      <p class="block-note">{t['facts_note']}</p>
+    </section>
+
     <div class="goal">
       <p class="goal-top"><span class="raised" id="raised">0 €</span><span class="goal-of">{t['goal_label']} <b>{t['goal_fmt']}</b> €</span></p>
       <div class="bar" id="bar" role="progressbar" aria-label="{t['goal_label']} {t['goal_fmt']} €" aria-valuemin="0" aria-valuemax="{GOAL}" aria-valuenow="0">
@@ -484,6 +550,12 @@ def build(t: dict) -> str:
       </div>
       <p class="goal-cap" id="goal-cap">{t['goal_caption']}</p>
     </div>
+
+    <section class="victims-block">
+      <h2>{t['victims_title']}</h2>
+      <dl class="victims">{victims(t)}</dl>
+      <p class="block-note">{t['victims_note']}</p>
+    </section>
 
     <section class="fam-block">
       <h2>{t['fam_title']}</h2>
