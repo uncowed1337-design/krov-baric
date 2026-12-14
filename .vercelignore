@@ -19,6 +19,7 @@ verify_qr.py
 # --- notes and build scratch ------------------------------------------------
 PLAN.md
 README.md
+SECURITY-AUDIT.md
 _preview.html
 .cache/
 avatar/

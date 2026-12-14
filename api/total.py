@@ -71,6 +71,29 @@ RATE_TRACK_MAX = 4096  # buckets kept before stale ones are swept
 _hits: dict[str, tuple[float, int]] = {}
 _hits_lock = threading.Lock()
 
+# Per-IP budgets are only as good as the address they key on, and the address
+# comes from a header. A spoofed x-forwarded-for walks straight past the limit,
+# so the instance as a whole gets its own ceiling. When that ceiling is hit the
+# counter keeps answering with the last figure it read instead of going dark:
+# a stale total is worth more than a 429 on a donation page.
+
+GLOBAL_LIMIT = 60
+_global: dict[str, float] = {"start": 0.0, "count": 0.0}
+_global_lock = threading.Lock()
+
+
+def global_allow() -> bool:
+    """Instance-wide ceiling on computes, immune to header spoofing."""
+    with _global_lock:
+        now = time.monotonic()
+        if now - _global["start"] >= RATE_WINDOW:
+            _global["start"], _global["count"] = now, 0.0
+        if _global["count"] >= GLOBAL_LIMIT:
+            return False
+        _global["count"] += 1.0
+        return True
+
+
 
 def allow(ip: str) -> bool:
     """One compute per RATE_WINDOW / RATE_LIMIT, fixed window, per client."""
@@ -505,13 +528,19 @@ class handler(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
     def do_GET(self) -> None:  # noqa: N802 — stdlib naming
-        if fresh() is None and not allow(self.client_ip()):
-            self._send(
-                429,
-                json.dumps({"error": "rate_limited"}).encode("utf-8"),
-                cache="no-store",
-                extra={"retry-after": str(int(RATE_WINDOW))},
-            )
+        if fresh() is None and (not global_allow() or not allow(self.client_ip())):
+            stale = _cache["body"]
+            if stale is not None:
+                # Under abuse keep answering with the last figure read: a stale
+                # total beats a 429 on a page whose whole job is the counter.
+                self._send(200, json.dumps(stale).encode("utf-8"))
+            else:
+                self._send(
+                    429,
+                    json.dumps({"error": "rate_limited"}).encode("utf-8"),
+                    cache="no-store",
+                    extra={"retry-after": str(int(RATE_WINDOW))},
+                )
             return
         self._send(200, json.dumps(body()).encode("utf-8"))
 
