@@ -397,6 +397,10 @@ button:disabled{color:var(--dim);cursor:default;border-color:var(--line-soft)}
 }
 .share-row a:hover,.share-row button:hover{border-color:var(--amber);color:var(--amber)}
 
+/* ---------- closing band: five roofs, the middle one broken ---------- */
+.band{grid-column:1/-1;margin-top:2px}
+.band img{display:block;width:100%;height:auto}
+
 /* ---------- footer ---------- */
 .foot{
   grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
@@ -434,6 +438,7 @@ a:focus-visible,button:focus-visible,.qr:focus-visible{
   .ledger-block{order:2;margin-top:0}
   .verify-block{order:3;margin-top:0}
   .extra{order:4}
+  .band{order:4;margin-top:0}
   .foot{order:5}
   /* on a phone the button does the work, so it comes before the code */
   .panel{display:none}

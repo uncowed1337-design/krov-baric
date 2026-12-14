@@ -164,6 +164,7 @@ SR = {
     "noscript": "Bez JavaScripta stranica radi; brojač i kopiranje traže skriptu.",
     "safe": "<b>Bez povezivanja novčanika.</b> Ova stranica se nikada ne povezuje sa vašim novčanikom i ne može ništa da uzme iz njega.",
     "give_aria": "Doniraj",
+    "band_alt": "Pet krovova na jednoj liniji. Srednji je ostao bez slemena; nedostajući deo označen je amber linijom.",
 }
 
 EN = {
@@ -298,6 +299,7 @@ EN = {
     "noscript": "The page works without JavaScript; the counter and copying need it.",
     "safe": "<b>No wallet connect.</b> This page never connects to your wallet and cannot take anything from it.",
     "give_aria": "Donate",
+    "band_alt": "Five roofs on one baseline. The middle one has lost its ridge; the missing piece is marked in amber.",
 }
 
 
@@ -602,6 +604,10 @@ def build(t: dict) -> str:
       </div>
     </div>
   </section>
+
+  <figure class="band">
+    <img src="/roofline.png" width="3200" height="900" alt="{t['band_alt']}" loading="lazy" decoding="async">
+  </figure>
 
   <footer class="foot">
     <span>{t['foot_left']}</span>
