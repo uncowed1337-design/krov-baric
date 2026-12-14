@@ -29,12 +29,17 @@ endpoints, so the page behaves exactly as it will in production.
 
 1. headline, lead, and the winter line — the honest deadline
 2. the money goal with a progress bar that reads from the wallets
-3. six houses, each with a name, a person count and the sum that house needs
-4. the price list, so an amount means something (sourced, with links)
-5. what the page does not do
-6. three things to verify before sending
-7. the donate panel: quick amounts, five networks, one QR per coin
-8. contact and sharing
+3. the dead, named, with what each of them did in the last minutes
+4. six households, each with a person count, what the house lost and the sum it needs
+5. the price list, so an amount means something (sourced, with links)
+6. what the page does not do
+7. three things to verify before sending
+8. the donate panel: quick amounts, five networks, one QR per coin
+9. contact and sharing
+
+The names in 3 and 4 are the ones the families and the Serbian press had
+already published between 12 and 14 December (Blic, Telegraf, Kurir). The house
+figures are estimates of materials and labour, and the page says so.
 
 Quick amounts rewrite the wallet deep link so the sum arrives prefilled. That
 needs a euro rate, so `/api/total` returns prices alongside the total.
