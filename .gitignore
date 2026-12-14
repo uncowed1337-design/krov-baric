@@ -4,3 +4,5 @@ __pycache__/
 .vercel/
 # local ops helpers, not part of the site
 push.py
+# internal notes: names the campaign this page was modelled on — stays local
+PLAN.md

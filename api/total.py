@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -54,6 +55,39 @@ TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
 
 CACHE_TTL = 300
 _cache: dict[str, Any] = {"at": 0.0, "body": None}
+
+# --- abuse guard ------------------------------------------------------------
+#
+# The CDN caches this response for five minutes, but the cache key is the whole
+# URL: every unique query string is a miss that lands here and fans out to ten
+# upstream APIs, the Etherscan key among them. A loop over `?cb=<random>` spends
+# that quota and the function invocations for free. Only requests that actually
+# trigger a compute are counted here — cache hits cost nothing and never limit.
+
+RATE_LIMIT = 20        # computes allowed per client per window
+RATE_WINDOW = 60.0     # seconds
+RATE_TRACK_MAX = 4096  # buckets kept before stale ones are swept
+
+_hits: dict[str, tuple[float, int]] = {}
+_hits_lock = threading.Lock()
+
+
+def allow(ip: str) -> bool:
+    """One compute per RATE_WINDOW / RATE_LIMIT, fixed window, per client."""
+    now = time.monotonic()
+    with _hits_lock:
+        if len(_hits) > RATE_TRACK_MAX:
+            for key, (start, _) in list(_hits.items()):
+                if now - start >= RATE_WINDOW:
+                    del _hits[key]
+        start, count = _hits.get(ip, (now, 0))
+        if now - start >= RATE_WINDOW:
+            start, count = now, 0
+        if count >= RATE_LIMIT:
+            _hits[ip] = (start, count)
+            return False
+        _hits[ip] = (start, count + 1)
+        return True
 
 
 # --- http helpers -----------------------------------------------------------
@@ -427,15 +461,22 @@ def compute() -> dict[str, Any]:
     }
 
 
-def body() -> dict[str, Any]:
-    now = time.time()
-    if _cache["body"] and now - _cache["at"] < CACHE_TTL:
+def fresh() -> dict[str, Any] | None:
+    """The cached body while it is younger than CACHE_TTL, else None."""
+    if _cache["body"] is not None and time.time() - _cache["at"] < CACHE_TTL:
         return _cache["body"]
+    return None
+
+
+def body() -> dict[str, Any]:
+    cached = fresh()
+    if cached is not None:
+        return cached
     try:
         result = compute()
     except Exception:
         result = {"usd": 0, "wallets": 0}
-    _cache["at"] = now
+    _cache["at"] = time.time()
     _cache["body"] = result
     return result
 
@@ -446,21 +487,38 @@ def body() -> dict[str, Any]:
 class handler(BaseHTTPRequestHandler):
     """Vercel's Python runtime mounts this class as the function."""
 
-    def do_GET(self) -> None:  # noqa: N802 — stdlib naming
-        payload = json.dumps(body()).encode("utf-8")
-        self.send_response(200)
+    CACHE = "public, max-age=60, s-maxage=300, stale-while-revalidate=600"
+
+    def client_ip(self) -> str:
+        forwarded = (self.headers.get("x-forwarded-for") or "").split(",")[0].strip()
+        return forwarded or (self.headers.get("x-real-ip") or "").strip() or self.client_address[0]
+
+    def _send(self, status: int, payload: bytes, cache: str | None = None,
+              extra: dict[str, str] | None = None) -> None:
+        self.send_response(status)
         self.send_header("content-type", "application/json; charset=utf-8")
-        self.send_header(
-            "cache-control",
-            "public, max-age=60, s-maxage=300, stale-while-revalidate=600",
-        )
+        self.send_header("cache-control", cache or self.CACHE)
         self.send_header("content-length", str(len(payload)))
+        for key, value in (extra or {}).items():
+            self.send_header(key, value)
         self.end_headers()
         self.wfile.write(payload)
+
+    def do_GET(self) -> None:  # noqa: N802 — stdlib naming
+        if fresh() is None and not allow(self.client_ip()):
+            self._send(
+                429,
+                json.dumps({"error": "rate_limited"}).encode("utf-8"),
+                cache="no-store",
+                extra={"retry-after": str(int(RATE_WINDOW))},
+            )
+            return
+        self._send(200, json.dumps(body()).encode("utf-8"))
 
     def do_HEAD(self) -> None:  # noqa: N802
         self.send_response(200)
         self.send_header("content-type", "application/json; charset=utf-8")
+        self.send_header("cache-control", self.CACHE)
         self.end_headers()
 
 

@@ -1,0 +1,30 @@
+# What never reaches the public deployment.
+#
+# The Vercel project deploys this folder as-is, so every file in it used to be
+# fetchable: /build.py, /render.py, /tidy.py and /PLAN.md all answered 200.
+# Only the runtime site and the one serverless function may ship.
+
+# --- internal tooling -------------------------------------------------------
+build.py
+dev.py
+make_avatar.py
+make_poster.py
+make_roofline.py
+probe.py
+push.py
+render.py
+tidy.py
+verify_qr.py
+
+# --- notes and build scratch ------------------------------------------------
+PLAN.md
+README.md
+_preview.html
+.cache/
+avatar/
+__pycache__/
+*.pyc
+
+# --- platform ---------------------------------------------------------------
+.gitignore
+.vercel/
